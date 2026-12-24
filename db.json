@@ -1,0 +1,81 @@
+{
+  "rooms": [
+    {
+      "id": "room-101",
+      "number": "101",
+      "type": "Single",
+      "price": 75,
+      "floor": 1,
+      "status": "Available"
+    },
+    {
+      "id": "room-102",
+      "number": "102",
+      "type": "Double",
+      "price": 110,
+      "floor": 1,
+      "status": "Available"
+    },
+    {
+      "id": "room-103",
+      "number": "103",
+      "type": "Suite",
+      "price": 190,
+      "floor": 1,
+      "status": "Available"
+    },
+    {
+      "id": "room-201",
+      "number": "201",
+      "type": "Single",
+      "price": 80,
+      "floor": 2,
+      "status": "Available"
+    },
+    {
+      "id": "room-202",
+      "number": "202",
+      "type": "Double",
+      "price": 120,
+      "floor": 2,
+      "status": "Available"
+    },
+    {
+      "id": "room-203",
+      "number": "203",
+      "type": "Suite",
+      "price": 225,
+      "floor": 2,
+      "status": "Maintenance"
+    }
+  ],
+  "guests": [
+    {
+      "id": "guest-1",
+      "name": "Aarav Sharma",
+      "email": "aarav@example.com",
+      "phone": "+91 98765 43210",
+      "country": "India"
+    },
+    {
+      "id": "guest-2",
+      "name": "Maya Patel",
+      "email": "maya@example.com",
+      "phone": "+91 91234 56789",
+      "country": "India"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "booking-1",
+      "guestId": "guest-1",
+      "roomId": "room-102",
+      "checkIn": "2026-12-19",
+      "checkOut": "2026-12-21",
+      "guests": 2,
+      "total": 220,
+      "status": "Checked-in",
+      "createdAt": "2026-12-19T04:46:26.384Z"
+    }
+  ]
+}

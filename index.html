@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaySuite | Hotel Management</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span>StaySuite</span></div>
+      <p class="sidebar-label">Management</p>
+      <nav>
+        <button class="nav-link active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="bookings"><span>▣</span> Bookings</button>
+        <button class="nav-link" data-view="rooms"><span>▦</span> Rooms</button>
+        <button class="nav-link" data-view="guests"><span>♙</span> Guests</button>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> System online</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">HOTEL OPERATIONS</p><h1 id="page-title">Dashboard</h1></div>
+        <div class="topbar-actions"><span class="today" id="today-label"></span><div class="avatar">HM</div></div>
+      </header>
+
+      <section id="dashboard-view" class="view active-view">
+        <div class="welcome-row"><div><h2>Good morning, Manager</h2><p>Here is what is happening at your hotel today.</p></div><button class="primary-btn" data-open-modal="booking-modal">+ New booking</button></div>
+        <div class="stat-grid" id="stat-grid"></div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Recent bookings</h3><p>Latest reservation activity</p></div><button class="text-btn" data-view-link="bookings">View all</button></div><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Room</th><th>Dates</th><th>Status</th></tr></thead><tbody id="recent-bookings"></tbody></table></div></article>
+          <article class="panel occupancy-panel"><div class="panel-heading"><div><h3>Room overview</h3><p>Live room status</p></div><button class="text-btn" data-view-link="rooms">Manage</button></div><div class="occupancy-chart"><div class="donut" id="occupancy-donut"><span id="occupancy-percent">0%</span><small>occupied</small></div><div class="legend"><div><span class="legend-dot green"></span><span>Available</span><strong id="available-count">0</strong></div><div><span class="legend-dot blue"></span><span>Occupied</span><strong id="occupied-count">0</strong></div><div><span class="legend-dot orange"></span><span>Maintenance</span><strong id="maintenance-count">0</strong></div></div></div></article>
+        </div>
+      </section>
+
+      <section id="bookings-view" class="view"><div class="section-toolbar"><div><h2>Bookings</h2><p>Manage reservations and guest stays.</p></div><button class="primary-btn" data-open-modal="booking-modal">+ New booking</button></div><div class="panel"><div class="filters"><input id="booking-search" placeholder="Search guest or room..."/><select id="booking-status-filter"><option value="">All statuses</option><option>Confirmed</option><option>Checked-in</option><option>Checked-out</option><option>Cancelled</option></select></div><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookings-table"></tbody></table></div></div></section>
+
+      <section id="rooms-view" class="view"><div class="section-toolbar"><div><h2>Rooms</h2><p>Track room inventory and availability.</p></div><button class="primary-btn" data-open-modal="room-modal">+ Add room</button></div><div class="room-grid" id="room-grid"></div></section>
+
+      <section id="guests-view" class="view"><div class="section-toolbar"><div><h2>Guests</h2><p>Keep guest contact information organized.</p></div><button class="primary-btn" data-open-modal="guest-modal">+ Add guest</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Email</th><th>Phone</th><th>Country</th><th>Bookings</th></tr></thead><tbody id="guests-table"></tbody></table></div></div></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="booking-modal"><div class="modal"><div class="modal-header"><div><h3>New booking</h3><p>Create a reservation for a guest.</p></div><button class="close-btn" data-close-modal>×</button></div><form id="booking-form"><div class="form-grid"><label>Guest<select name="guestId" id="booking-guest" required></select></label><label>Room<select name="roomId" id="booking-room" required></select></label><label>Check-in<input type="date" name="checkIn" required></label><label>Check-out<input type="date" name="checkOut" required></label><label>Number of guests<input type="number" name="guests" value="1" min="1" max="20" required></label></div><div class="form-actions"><button type="button" class="secondary-btn" data-close-modal>Cancel</button><button class="primary-btn">Create booking</button></div></form></div></div>
+  <div class="modal-backdrop" id="room-modal"><div class="modal"><div class="modal-header"><div><h3>Add room</h3><p>Add a room to your hotel inventory.</p></div><button class="close-btn" data-close-modal>×</button></div><form id="room-form"><div class="form-grid"><label>Room number<input name="number" placeholder="e.g. 301" required></label><label>Room type<select name="type"><option>Single</option><option>Double</option><option>Suite</option><option>Deluxe</option></select></label><label>Nightly price ($)<input type="number" name="price" min="1" step="1" placeholder="100" required></label><label>Floor<input type="number" name="floor" min="1" step="1" placeholder="3" required></label></div><div class="form-actions"><button type="button" class="secondary-btn" data-close-modal>Cancel</button><button class="primary-btn">Add room</button></div></form></div></div>
+  <div class="modal-backdrop" id="guest-modal"><div class="modal"><div class="modal-header"><div><h3>Add guest</h3><p>Save guest details for future bookings.</p></div><button class="close-btn" data-close-modal>×</button></div><form id="guest-form"><div class="form-grid"><label>Full name<input name="name" placeholder="Guest name" required></label><label>Email<input type="email" name="email" placeholder="guest@example.com" required></label><label>Phone<input name="phone" placeholder="+1 555 000 0000" required></label><label>Country<input name="country" placeholder="Country"></label></div><div class="form-actions"><button type="button" class="secondary-btn" data-close-modal>Cancel</button><button class="primary-btn">Add guest</button></div></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
